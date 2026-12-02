@@ -1,0 +1,26 @@
+=============================================
+       WINDOWS IT DIAGNOSTIC REPORT
+=============================================
+Report date: 02.12.2026 14:46:55
+
+--- SYSTEM INFORMATION ---
+Computer name: WINDOWS-JQH9CUD
+Operating system: Windows
+Windows version: 10.0.26300
+Processor: AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
+Total RAM: 15.80 GB
+Used RAM: 9.00 GB
+RAM usage: 56.9%
+
+--- NETWORK DIAGNOSTICS ---
+Local IP address: 192.168.56.1
+Internet connectivity: ONLINE
+
+--- DISK INFORMATION ---
+Total disk space: 471.56 GB
+Used disk space: 333.65 GB
+Free disk space: 137.91 GB
+Disk usage: 70.8%
+
+=============================================
+END OF REPORT
