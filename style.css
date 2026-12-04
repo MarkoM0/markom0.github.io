@@ -1,37 +1,36 @@
 
 /* =========================================
-   MARKO - PERSONAL IT PORTFOLIO
-   Modern Dark / Purple / Pink Design
-========================================= */
-
-
-/* =========================================
-   1. VÄRVISÜSTEEM
+   1. CYBER / FUTURISTIC DESIGN SYSTEM
 ========================================= */
 
 :root {
-    --bg: #111318;
-    --bg-soft: #151923;
-    --section: #191D27;
-    --card: #1E2330;
-    --card-hover: #252B3A;
+    /* Background */
+    --bg: #0B0D13;
+    --bg-soft: #111520;
+    --section: #171B29;
+    --card: #171D2B;
+    --card-hover: #222A3C;
 
-    --purple: #A78BFA;
-    --purple-light: #C4B5FD;
-    --pink: #F0ABFC;
-    --blue: #38BDF8;
+    /* Cyber accent colors */
+    --purple: #7657FF;
+    --purple-light: #9B87FF;
+    --pink: #35BFFF;
+    --blue: #35BFFF;
+    --white: #F1F4FA;
 
-    --text: #F8FAFC;
-    --muted: #A1A1AA;
-    --border: rgba(255, 255, 255, 0.09);
+    /* Typography */
+    --text: #DCE3F0;
+    --muted: #9AA7BC;
+    --border: rgba(118, 87, 255, 0.20);
 
+    /* Gradient */
     --gradient: linear-gradient(
         110deg,
-        #A78BFA,
-        #38BDF8,
-        #F0ABFC
+        #7657FF,
+        #35BFFF
     );
 
+    /* Layout */
     --container: 1200px;
     --radius: 14px;
     --transition: 0.3s ease;
@@ -39,7 +38,7 @@
 
 
 /* =========================================
-   2. ÜLDINE STIIL
+   2. GLOBAL STYLING
 ========================================= */
 
 * {
@@ -54,37 +53,24 @@ html {
 
 body {
     min-height: 100vh;
-    background: var(--bg);
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(118, 87, 255, 0.10),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 90% 80%,
+            rgba(53, 191, 255, 0.07),
+            transparent 35%
+        ),
+        var(--bg);
+
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
-    line-height: 1.7;
+    line-height: 1.8;
     overflow-x: hidden;
     position: relative;
-}
-
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    filter: blur(130px);
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.09;
-}
-
-body::before {
-    background: var(--purple);
-    top: 5%;
-    left: -200px;
-}
-
-body::after {
-    background: var(--pink);
-    right: -200px;
-    bottom: 0;
 }
 
 a {
@@ -109,12 +95,12 @@ img {
 
 ::selection {
     background: var(--purple);
-    color: #111318;
+    color: #ffffff;
 }
 
 
 /* =========================================
-   3. ÜLDISED TEKSTID
+   3. TYPOGRAPHY & ANIMATIONS
 ========================================= */
 
 h1,
@@ -148,24 +134,56 @@ p {
 
 
 /* =========================================
-   4. NAVIGATSIOON
+   3.1 CYBER PROJECT CARDS
 ========================================= */
 
+.project-row {
+    background: linear-gradient(
+        135deg,
+        rgba(30, 37, 55, 0.96),
+        rgba(18, 23, 36, 0.98)
+    );
+
+    border: 1px solid rgba(148, 163, 184, 0.13);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.project-row:hover {
+    border-color: rgba(118, 87, 255, 0.65);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(118, 87, 255, 0.10);
+}
+
+/* =========================================
+   4. NAVIGATSIOON
+========================================= */
+    
 .main-header {
     width: 100%;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(17, 19, 24, 0.88);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
+
+    background: rgba(11, 13, 19, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(118, 87, 255, 0.22);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18);
 }
 
 .navigation {
     width: min(var(--container), 90%);
     min-height: 85px;
     margin: auto;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -179,26 +197,43 @@ p {
     flex-shrink: 0;
 }
 
+/* Logo */
+
 .brand-icon {
     width: 48px;
     height: 48px;
+
     display: grid;
     place-items: center;
+
     border-radius: 12px;
-    background: linear-gradient(135deg, #A78BFA, #F0ABFC);
-    color: #111318;
+
+    background: linear-gradient(
+        135deg,
+        #7657FF,
+        #35BFFF
+    );
+
+    color: #FFFFFF;
     font-size: 21px;
     font-weight: 900;
-    transition: transform var(--transition);
+
+    box-shadow: 0 0 18px rgba(118, 87, 255, 0.25);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
 }
 
 .brand:hover .brand-icon {
-    transform: rotate(-8deg) scale(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(53, 191, 255, 0.4);
 }
 
 .brand-icon span {
-    color: #111318;
+    color: #FFFFFF;
 }
+
+/* Logo tekst */
 
 .brand-text {
     display: flex;
@@ -207,15 +242,18 @@ p {
 }
 
 .brand-text strong {
+    color: #F1F4FA;
     font-size: 15px;
     letter-spacing: 2px;
 }
 
 .brand-text small {
-    color: var(--muted);
+    color: #8492AA;
     font-size: 9px;
     letter-spacing: 1.5px;
 }
+
+/* Navigatsiooni lingid */
 
 .nav-links {
     display: flex;
@@ -225,33 +263,52 @@ p {
 
 .nav-links a {
     position: relative;
-    color: var(--muted);
+
+    color: #9AA7BC;
     font-size: 13px;
     font-weight: 600;
+
     transition: color var(--transition);
 }
 
 .nav-links a::after {
     content: "";
     position: absolute;
+
     bottom: -8px;
     left: 0;
+
     width: 0;
     height: 2px;
+
     border-radius: 5px;
-    background: var(--gradient);
+    background: linear-gradient(
+        90deg,
+        #7657FF,
+        #35BFFF
+    );
+
     transition: width var(--transition);
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--text);
+    color: #FFFFFF;
+}
+
+.nav-links a:hover {
+    color: #35BFFF;
+}
+
+.nav-links a.active {
+    color: #9B87FF;
 }
 
 .nav-links a:hover::after,
 .nav-links a.active::after {
     width: 100%;
 }
+
 
 
 /* =========================================
@@ -334,34 +391,125 @@ p {
 /* =========================================
    7. AVALEHT
 ========================================= */
-
 .home-page {
     background: var(--bg);
 }
 
+/* AVALEHE PEAMINE OSA */
+
 .hero-section {
-    min-height: 75vh;
+    min-height: 100vh;
     width: min(var(--container), 90%);
     margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    box-sizing: border-box;
+    animation: pageEnter 0.9s ease both;
+}
+
+.hero-content {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 90px 0;
-    animation: pageEnter 0.9s ease both;
+    gap: 45px;
 }
+
+.hero-main {
+    width: 100%;
+    text-align: center;
+}
+
+/* PEALKIRI */
 
 .hero-section h1 {
     font-size: clamp(42px, 7vw, 78px);
     letter-spacing: -2px;
-    margin-bottom: 25px;
+    line-height: 1.1;
+    margin: 0 0 30px;
+    color: var(--text);
 }
 
-.hero-section p {
+.hero-section h1 span {
+    color: var(--purple-light);
+}
+
+/* TUNNUSLAUSE */
+
+.hero-section h2 {
+    font-size: clamp(20px, 3vw, 29px);
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* TUTVUSTAV TEKST */
+
+.hero-bottom {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+.hero-description {
     max-width: 700px;
+    margin: 0 auto;
     font-size: 17px;
     line-height: 1.9;
+    color: var(--text);
+    text-align: center;
+}
+
+/* NUPUD */
+
+.hero-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 210px;
+    padding: 15px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: var(--transition);
+    text-align: center;
+    background: transparent;
+    color: #35BFFF;
+    border: 1px solid #35BFFF;
+}
+
+.hero-primary-button:hover,
+.hero-secondary-button:hover {
+    background: rgba(53, 191, 255, 0.12);
+    color: #70D5FF;
+    border-color: #70D5FF;
+    transform: translateY(-3px);
+}
+
+/* HUVID */
+
+.interests-section {
+    width: 100%;
+    margin-top: 100px;
+    padding-top: 60px;
 }
 
 .interests-grid,
@@ -398,7 +546,34 @@ p {
     line-height: 1.8;
 }
 
+/* MOBIILIVADE */
 
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 100vh;
+        padding: 130px 0 80px;
+    }
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .hero-primary-button,
+    .hero-secondary-button {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .interests-cards {
+        grid-template-columns: 1fr;
+    }
+}
 /* =========================================
    8. MINUST LEHT
 ========================================= */
@@ -1085,4 +1260,293 @@ p {
 .project-github-link:hover {
     background: #A78BFA;
     color: #111318;
+}
+
+/* =========================================
+   CYBER BUTTONS & LINKS
+========================================= */
+
+/* Põhinupud */
+
+button,
+.projects-contact-button {
+    background: linear-gradient(
+        110deg,
+        #7657FF,
+        #5540D9
+    );
+    color: #FFFFFF;
+    border: 1px solid rgba(155, 135, 255, 0.4);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.projects-contact-button:hover {
+    background: linear-gradient(
+        110deg,
+        #35BFFF,
+        #477DEB
+    );
+    box-shadow: 0 0 18px rgba(53, 191, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Tavalised lingid */
+
+a {
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #35BFFF;
+}
+
+/* GitHubi lingid */
+
+.project-github-link {
+    color: #9B87FF;
+}
+
+.project-github-link:hover {
+    color: #35BFFF;
+}
+
+/* Aktiivne navigatsioon */
+
+.nav-links a.active {
+    color: #9B87FF;
+}
+
+/* Fookuse nähtavus klaviatuuriga navigeerimisel */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #35BFFF;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   AVALEHT – CYBER DESIGN
+========================================= */
+
+.home-page {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* AVALEHE PEAMINE OSA */
+
+.home-page .hero-section {
+    min-height: 100vh;
+    width: min(var(--container), 90%);
+    margin: 0 auto;
+    padding: 100px 0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-page .hero-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 45px;
+}
+
+.home-page .hero-main {
+    width: 100%;
+    text-align: center;
+}
+
+.home-page .hero-main .projects-label {
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.home-page .hero-section h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 0 0 25px;
+    color: var(--text);
+}
+
+.home-page .hero-section h1 span,
+.home-page .projects-preview h2 span {
+    color: var(--purple-light);
+}
+
+.home-page .hero-section h2 {
+    font-size: clamp(20px, 3vw, 29px);
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* TUTVUSTUS JA NUPUD */
+
+.home-page .hero-bottom {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+.home-page .hero-description {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* KAKS ÜHESUGUST NUPPU */
+
+.home-page .hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.home-page .hero-primary-button,
+.home-page .hero-secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 210px;
+    padding: 15px 24px;
+
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    transition: 0.3s ease;
+}
+
+.home-page .hero-primary-button:hover,
+.home-page .hero-secondary-button:hover {
+    background: rgba(53, 191, 255, 0.10);
+    color: var(--blue);
+    border-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+/* HUVID */
+
+.home-page .interests-section {
+    width: min(var(--container), 90%);
+    margin: 0 auto;
+    padding: 90px 0;
+}
+
+.home-page .section-heading {
+    margin-bottom: 40px;
+}
+
+.home-page .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.home-page .interest-card {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid rgba(155, 135, 255, 0.15);
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.home-page .interest-card:hover {
+    background: var(--card-hover);
+    transform: translateY(-5px);
+}
+
+.home-page .interest-icon {
+    color: var(--blue);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.home-page .interest-card h3 {
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.home-page .interest-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* PROJEKTIDE KUTSE */
+
+.home-page .projects-preview {
+    width: min(var(--container), 90%);
+    margin: 0 auto;
+    padding: 90px 0;
+    text-align: center;
+    border-top: 1px solid rgba(155, 135, 255, 0.15);
+}
+
+.home-page .projects-preview h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 20px 0;
+}
+
+.home-page .projects-preview p:not(.section-label) {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* MOBIILIVADE */
+
+@media (max-width: 768px) {
+
+    .home-page .hero-section {
+        min-height: 100vh;
+        padding: 100px 0 70px;
+    }
+
+    .home-page .hero-content {
+        gap: 35px;
+    }
+
+    .home-page .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .home-page .hero-primary-button,
+    .home-page .hero-secondary-button {
+        width: 100%;
+        max-width: 280px;
+        box-sizing: border-box;
+    }
+
+    .home-page .interests-grid {
+        grid-template-columns: 1fr;
+    }
+
 }
