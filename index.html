@@ -1,12 +1,100 @@
 
 <!DOCTYPE html>
 <html lang="et">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Marko isiklik IT-portfoolio. Tutvu minu oskuste, huvide ja projektidega.">
     <title>Avaleht | Marko IT Portfoolio</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- AVALEHE ELEMENTIDE PAIGUTUS -->
+    <style>
+        .home-page .hero-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+            grid-template-areas:
+                "main portrait"
+                "bottom portrait";
+            align-items: center;
+            column-gap: 35px;
+            row-gap: 30px;
+            text-align: left;
+        }
+
+        .home-page .hero-main {
+            grid-area: main;
+            width: 100%;
+            text-align: left;
+        }
+
+        .home-page .hero-bottom {
+            grid-area: bottom;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .home-page .hero-description {
+            margin: 0;
+            text-align: left;
+        }
+
+        .home-page .hero-buttons {
+            justify-content: flex-start;
+        }
+
+        .home-page .hero-portrait {
+            grid-area: portrait;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-self: stretch;
+        }
+
+        .home-page .hero-portrait img {
+            display: block;
+            width: 100%;
+            max-width: 470px;
+            max-height: 620px;
+            height: auto;
+            object-fit: contain;
+            object-position: center bottom;
+        }
+
+        @media (max-width: 768px) {
+            .home-page .hero-content {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "main"
+                    "portrait"
+                    "bottom";
+                row-gap: 25px;
+            }
+
+            .home-page .hero-main {
+                text-align: center;
+            }
+
+            .home-page .hero-portrait img {
+                max-width: 340px;
+                max-height: 450px;
+            }
+
+            .home-page .hero-bottom {
+                align-items: center;
+            }
+
+            .home-page .hero-description {
+                text-align: center;
+            }
+
+            .home-page .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
 <body class="home-page">
@@ -58,6 +146,14 @@
                         Loomine on minu viis seda väljendada.
                     </h2>
 
+                </div>
+
+                <!-- MARKO PORTREE -->
+                <div class="hero-portrait">
+                    <img
+                        src="images/marko-portrait.png"
+                        alt="Marko portree"
+                    >
                 </div>
 
                 <div class="hero-bottom">
