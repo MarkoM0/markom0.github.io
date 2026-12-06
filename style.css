@@ -1746,21 +1746,29 @@ button:focus-visible {
     }
 }
 
-/* =========================================
-   PROJEKTID – NELI SUUREMAT KAARTI ÜHEL REAL
-========================================= */
+
+/* PROJEKTIDE LÕPLIK PAIGUTUS */
 
 .projects-page .projects-main {
-    width: calc(100% - 64px);
-    max-width: 1600px;
-    margin-left: auto;
-    margin-right: auto;
+    width: min(1600px, 96%);
+    max-width: none;
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+.projects-page .projects-section {
+    display: block;
+    width: 100%;
+}
+
+.projects-page .projects-section-heading {
+    margin-bottom: 25px;
 }
 
 .projects-page .projects-four-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
     align-items: stretch;
     width: 100%;
 }
@@ -1773,39 +1781,30 @@ button:focus-visible {
 }
 
 .projects-page .project-column .project-row {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    align-content: start;
-    align-items: start;
-    gap: 12px;
-    width: 100%;
-    min-height: 390px;
-    height: 100%;
-    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-height: 480px;
+    padding: 24px;
+    gap: 15px;
     box-sizing: border-box;
 }
 
-.projects-page .project-column .project-number {
-    grid-column: 1;
-    grid-row: 1;
-}
-
 .projects-page .project-column .project-info {
-    grid-column: 2;
-    grid-row: 1;
     width: 100%;
-    min-width: 0;
 }
 
 .projects-page .project-column .project-info h3 {
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.4;
-    overflow-wrap: anywhere;
+    margin: 10px 0;
+    overflow-wrap: break-word;
 }
 
 .projects-page .project-column .project-info p {
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 .projects-page .project-column .project-tags {
@@ -1815,50 +1814,38 @@ button:focus-visible {
 }
 
 .projects-page .project-column .project-status {
-    grid-column: 2;
-    margin-top: 12px;
+    margin-top: auto;
 }
 
-/* Iga projekti pilt kohe tema kaardi all */
-
+/* Pilt vastava projekti all */
 .projects-page .project-image-link {
     display: block;
     width: 100%;
     padding: 10px;
-    box-sizing: border-box;
-    overflow: hidden;
-    background: linear-gradient(145deg, #151b2a, #0d111b);
+    background: #111827;
     border: 1px solid rgba(133, 100, 255, 0.35);
-    border-radius: 10px;
-    text-decoration: none;
+    border-radius: 12px;
+    box-sizing: border-box;
 }
 
 .projects-page .project-image-link img {
-    display: block;
     width: 100%;
-    height: 230px;
+    height: 220px;
     object-fit: contain;
-    object-position: center;
-    border-radius: 6px;
-    transition: transform 0.3s ease;
-}
-
-.projects-page .project-image-link:hover img {
-    transform: scale(1.04);
+    border-radius: 7px;
 }
 
 .projects-page .image-zoom {
     display: block;
-    padding: 10px 2px 2px;
+    padding-top: 10px;
     text-align: center;
     color: #a99aff;
     font-size: 11px;
     font-weight: 700;
 }
 
-/* Väiksem ekraan */
-
-@media (max-width: 1050px) {
+/* Väiksemad ekraanid */
+@media (max-width: 1000px) {
     .projects-page .projects-four-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1866,7 +1853,7 @@ button:focus-visible {
 
 @media (max-width: 600px) {
     .projects-page .projects-main {
-        width: calc(100% - 32px);
+        width: 92%;
     }
 
     .projects-page .projects-four-grid {
