@@ -1745,124 +1745,23 @@ button:focus-visible {
         max-height: 300px;
     }
 }
-/* =================================
-   PROJEKTIDE KAARDID JA PILDIGALERII
-================================= */
-
-.projects-page .projects-section {
-    display: block;
-}
-
-.projects-page .projects-cards-grid,
-.projects-page .projects-images-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.projects-page .projects-cards-grid .project-row {
-    box-sizing: border-box;
-    height: 100%;
-    min-width: 0;
-}
-
-.projects-page .projects-gallery-heading {
-    margin-top: 55px;
-    margin-bottom: 20px;
-}
-
-.projects-page .projects-gallery-heading h2 {
-    margin-top: 8px;
-}
-
-.projects-page .projects-gallery-heading p {
-    color: #aeb8d0;
-    line-height: 1.7;
-}
-
-.projects-page .projects-preview {
-    margin: 0;
-}
-
-.projects-page .project-preview {
-    min-width: 0;
-    margin: 0;
-    padding: 12px;
-    overflow: hidden;
-    box-sizing: border-box;
-
-    background: linear-gradient(
-        145deg,
-        #151b2a,
-        #0d111b
-    );
-
-    border: 1px solid rgba(133, 100, 255, 0.35);
-    border-radius: 12px;
-
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
-
-    transition: transform 0.25s ease,
-                border-color 0.25s ease;
-}
-
-.projects-page .project-preview:hover {
-    transform: translateY(-4px);
-    border-color: rgba(130, 105, 255, 0.8);
-}
-
-.projects-page .project-preview img {
-    display: block;
-    width: 100%;
-    max-height: 340px;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 7px;
-}
-
-.projects-page .project-preview figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 13px 5px 3px;
-
-    color: #dce3f2;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.projects-page .project-preview figcaption span {
-    color: #8d7aff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-/* Mobiilivaade */
-@media (max-width: 700px) {
-    .projects-page .projects-cards-grid,
-    .projects-page .projects-images-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .projects-page .project-preview img {
-        max-height: 300px;
-    }
-
-    .projects-page .projects-gallery-heading {
-        margin-top: 40px;
-    }
-}
 
 /* =========================================
-   PROJEKTIDE NELJAVEERULINE PAIGUTUS
+   PROJEKTID – NELI SUUREMAT KAARTI ÜHEL REAL
 ========================================= */
+
+.projects-page .projects-main {
+    width: calc(100% - 64px);
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
 
 .projects-page .projects-four-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
     align-items: stretch;
-    gap: 14px;
     width: 100%;
 }
 
@@ -1870,62 +1769,74 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    gap: 12px;
+    gap: 14px;
 }
 
 .projects-page .project-column .project-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    flex: 1;
-    min-width: 0;
-    height: auto;
-    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
     gap: 12px;
+    width: 100%;
+    min-height: 390px;
+    height: 100%;
+    padding: 22px 18px;
+    box-sizing: border-box;
+}
+
+.projects-page .project-column .project-number {
+    grid-column: 1;
+    grid-row: 1;
 }
 
 .projects-page .project-column .project-info {
+    grid-column: 2;
+    grid-row: 1;
     width: 100%;
     min-width: 0;
 }
 
 .projects-page .project-column .project-info h3 {
+    font-size: 18px;
+    line-height: 1.4;
     overflow-wrap: anywhere;
 }
 
-.projects-page .project-column .project-status {
-    margin-top: auto;
+.projects-page .project-column .project-info p {
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .projects-page .project-column .project-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
 }
 
-/* Projekti pilt */
+.projects-page .project-column .project-status {
+    grid-column: 2;
+    margin-top: 12px;
+}
+
+/* Iga projekti pilt kohe tema kaardi all */
+
 .projects-page .project-image-link {
     display: block;
-    position: relative;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
     overflow: hidden;
-    padding: 9px;
     background: linear-gradient(145deg, #151b2a, #0d111b);
     border: 1px solid rgba(133, 100, 255, 0.35);
     border-radius: 10px;
     text-decoration: none;
-    transition: border-color 0.25s ease,
-                transform 0.25s ease;
-}
-
-.projects-page .project-image-link:hover {
-    border-color: #9278ff;
-    transform: translateY(-3px);
 }
 
 .projects-page .project-image-link img {
     display: block;
     width: 100%;
-    height: 190px;
+    height: 230px;
     object-fit: contain;
     object-position: center;
     border-radius: 6px;
@@ -1933,33 +1844,32 @@ button:focus-visible {
 }
 
 .projects-page .project-image-link:hover img {
-    transform: scale(1.035);
+    transform: scale(1.04);
 }
 
 .projects-page .image-zoom {
     display: block;
     padding: 10px 2px 2px;
-    color: #a99aff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
     text-align: center;
+    color: #a99aff;
+    font-size: 11px;
+    font-weight: 700;
 }
 
-/* Väiksemad sülearvutid ja tahvlid */
+/* Väiksem ekraan */
+
 @media (max-width: 1050px) {
     .projects-page .projects-four-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Mobiil */
 @media (max-width: 600px) {
-    .projects-page .projects-four-grid {
-        grid-template-columns: 1fr;
+    .projects-page .projects-main {
+        width: calc(100% - 32px);
     }
 
-    .projects-page .project-image-link img {
-        height: 230px;
+    .projects-page .projects-four-grid {
+        grid-template-columns: 1fr;
     }
 }
