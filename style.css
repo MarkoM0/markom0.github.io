@@ -1636,3 +1636,48 @@ button:focus-visible {
         justify-content: center;
     }
 }
+
+/* PROJEKTIDE KAHEVEERULINE PAIGUTUS */
+.projects-page .projects-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.projects-page .projects-section-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+}
+
+.projects-page .project-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid rgba(118, 87, 255, 0.25);
+    border-radius: 12px;
+}
+
+.projects-page .project-info h3 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.projects-page .project-info p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.projects-page .project-status {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 5px;
+}
+
+/* Telefonis üks projekt rea kohta */
+@media (max-width: 700px) {
+    .projects-page .projects-section {
+        grid-template-columns: 1fr;
+    }
+}
