@@ -1,0 +1,11 @@
+TicketID,Stsenaarium,Prioriteet,TeatatudProbleem,Staatus,LahenduseKokkuvõte
+LAB-001,Kviitungiprinterit ei tuvastata,Kõrge,POS-süsteem ei leia printerit,Harjutus,Kontrolli toidet kaablit Windowsi seadmete nimekirja ja tootja draiverit
+LAB-002,Printimisjärjekord on kinni,Tavaline,Kviitungi printimistöö jääb järjekorda,Harjutus,Kontrolli paberit printeri olekut järjekorda ja printimisteenust
+LAB-003,Vöötkoodiskanner ei sisesta teksti,Tavaline,Skannimine ei väljasta teksti,Harjutus,Testi Notepadis kontrolli ühendust ja seadme kasutusjuhendit
+LAB-004,Tööjaamal puudub võrguühendus,Kõrge,POS-teenus pole kättesaadav,Harjutus,Kontrolli võrguadapterit IP-aadressi vaikelüüsi ja DNS-i
+LAB-005,POS-serveri nime ei leita,Kõrge,Serveri nime ei leita,Harjutus,Kasuta nslookup käsku ja edasta DNS-probleem tehnilisele toele
+LAB-006,POS-rakendus ei käivitu,Kõrge,Rakendus sulgub käivitamisel,Harjutus,Pane kirja veateade kontrolli teenusepakkuja nõudeid ja lubatud parandustoiminguid
+LAB-007,Vöötkoodi ei leita,Tavaline,Skannitud koodi ei leita,Harjutus,Võrdle skannitud väärtust tooteandmetega
+LAB-008,Ostukorvi summa on vale,Tavaline,Summa erineb oodatust,Harjutus,Kontrolli kogust ühikuhinda allahindlusi maksu ja ümardamist
+LAB-009,Makseterminal on ühendusest väljas,Kõrge,POS-süsteem teatab terminali kättesaamatusest,Harjutus,Kontrolli lubatud ühendust ja edasta probleem makseteenuse pakkujale
+LAB-010,Kasutaja vajab abi,Madal,Kasutaja ei saa müüki lõpetada,Harjutus,Juhenda kasutajat demo-keskkonnas ja kontrolli tegevuse lõpetamist

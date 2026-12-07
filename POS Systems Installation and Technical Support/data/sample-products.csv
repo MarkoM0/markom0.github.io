@@ -1,0 +1,6 @@
+SKU,Tootenimi,Kategooria,Vöötkood,ÜhikuhindEUR,Aktiivne
+FS-1001,Töökindad,Tööriided,4740000001001,8.50,TRUE
+FS-1002,LED-töölamp,Valgustus,4740000001002,24.90,TRUE
+FS-1003,Kaitseprillid,Ohutus,4740000001003,6.40,TRUE
+FS-1004,Veekindel jope,Tööriided,4740000001004,59.00,TRUE
+FS-1005,Näidistoode (mitteaktiivne),Muu,4740000001005,10.00,FALSE
