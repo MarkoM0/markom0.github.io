@@ -2170,4 +2170,10 @@ button:focus-visible {
         gap: 10px;
     }
 }
+/* Projektikaartide lillakad äärised */
 
+.projects-page .project-column .project-row {
+    border: 1px solid rgba(133, 100, 255, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(133, 100, 255, 0.12);
+}
